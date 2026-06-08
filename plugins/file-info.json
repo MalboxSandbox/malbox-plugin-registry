@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "file-info",
+  "description": "Extracts basic file metadata, hashes, and magic type identification",
+  "repository": "DualHorizon/malbox-file-info",
+  "authors": ["Malbox Team"],
+  "license": "MIT",
+  "type": "host",
+  "categories": ["analysis", "metadata"],
+  "keywords": ["file", "hash", "metadata", "magic"],
+  "min_malbox_version": "0.1.0"
+}

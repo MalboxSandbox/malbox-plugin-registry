@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "exec-checker",
+  "description": "Checks executable properties, imports, and suspicious indicators",
+  "repository": "DualHorizon/malbox-exec-checker",
+  "authors": ["Malbox Team"],
+  "license": "MIT",
+  "type": "guest",
+  "categories": ["analysis", "static"],
+  "keywords": ["executable", "PE", "ELF", "imports"],
+  "min_malbox_version": "0.1.0",
+  "requires": [
+    { "name": "file-info", "version": ">=0.1.0" }
+  ]
+}

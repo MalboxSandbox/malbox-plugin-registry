@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "yara-scanner",
+  "description": "Scans samples inside the guest VM using signature-based YARA rules",
+  "repository": "DualHorizon/malbox-yara-scanner",
+  "authors": ["Malbox Team"],
+  "license": "MIT",
+  "type": "guest",
+  "categories": ["analysis", "signatures"],
+  "keywords": ["yara", "signatures", "detection", "rules"],
+  "min_malbox_version": "0.1.0"
+}

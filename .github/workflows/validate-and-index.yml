@@ -1,0 +1,76 @@
+name: Validate & Rebuild Index
+
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/**"]
+  pull_request:
+    paths: ["plugins/**"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate plugin entries against schema
+        run: |
+          npm install -g ajv-cli
+          for f in plugins/*.json; do
+            echo "Validating $f..."
+            ajv validate -s schema.json -d "$f" --strict=false
+          done
+
+      - name: Check referenced repositories exist
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for f in plugins/*.json; do
+            repo=$(jq -r .repository "$f")
+            echo "Checking $repo..."
+            gh api "repos/$repo" --silent || { echo "ERROR: repository $repo not found"; exit 1; }
+          done
+
+  rebuild-index:
+    if: github.event_name == 'push'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate index.json from plugin files
+        run: |
+          echo '{' > index.json
+          echo '  "schema_version": 1,' >> index.json
+          echo "  \"generated_at\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"," >> index.json
+          echo '  "plugins": [' >> index.json
+
+          first=true
+          for f in $(ls plugins/*.json | sort); do
+            if [ "$first" = true ]; then
+              first=false
+            else
+              echo ',' >> index.json
+            fi
+            jq '{
+              name: .name,
+              description: .description,
+              type: .type,
+              categories: .categories,
+              repository: .repository
+            }' "$f" | sed 's/^/    /' >> index.json
+          done
+
+          echo '' >> index.json
+          echo '  ]' >> index.json
+          echo '}' >> index.json
+
+      - name: Commit updated index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git diff --staged --quiet && echo "Index unchanged" || git commit -m "chore: rebuild index.json" && git push
