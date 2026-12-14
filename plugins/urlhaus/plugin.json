@@ -1,0 +1,22 @@
+{
+  "schema_version": 3,
+  "name": "urlhaus",
+  "description": "Looks the domains, addresses and URLs other plugins found up on URLhaus",
+  "repository": "MalboxSandbox/malbox-official-plugins",
+  "path": "plugins/urlhaus",
+  "type": "host",
+  "official": true,
+  "authors": [
+    "Malbox Team"
+  ],
+  "license": "MIT",
+  "categories": [
+    "intel",
+    "connector"
+  ],
+  "keywords": [
+    "urlhaus",
+    "abuse.ch",
+    "indicators"
+  ]
+}

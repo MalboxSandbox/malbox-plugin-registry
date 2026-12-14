@@ -1,0 +1,23 @@
+{
+  "schema_version": 3,
+  "name": "yara-scanner",
+  "description": "Scans samples inside the guest VM using signature-based YARA rules",
+  "repository": "MalboxSandbox/malbox-official-plugins",
+  "path": "plugins/yara-scanner",
+  "type": "guest",
+  "official": true,
+  "authors": [
+    "Malbox Team"
+  ],
+  "license": "MIT",
+  "categories": [
+    "analysis",
+    "signatures"
+  ],
+  "keywords": [
+    "yara",
+    "signatures",
+    "detection",
+    "rules"
+  ]
+}

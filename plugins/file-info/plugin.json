@@ -1,0 +1,21 @@
+{
+  "schema_version": 3,
+  "name": "file-info",
+  "description": "Extracts basic file metadata, hashes, and magic type identification",
+  "repository": "MalboxSandbox/malbox-official-plugins",
+  "path": "plugins/file-info",
+  "type": "host",
+  "official": true,
+  "authors": [
+    "Malbox Team"
+  ],
+  "license": "MIT",
+  "categories": [
+    "analysis",
+    "metadata"
+  ],
+  "keywords": [
+    "hashes",
+    "metadata"
+  ]
+}

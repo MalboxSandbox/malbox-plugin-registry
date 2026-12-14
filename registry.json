@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "name": "official",
+  "description": "The official Malbox plugin registry",
+  "owner": {
+    "name": "Malbox",
+    "url": "https://github.com/MalboxSandbox"
+  }
+}

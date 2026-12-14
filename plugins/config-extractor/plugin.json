@@ -1,0 +1,22 @@
+{
+  "schema_version": 3,
+  "name": "config-extractor",
+  "description": "Extracts malware configurations with MACO, MWCP and CAPE parsers",
+  "repository": "MalboxSandbox/malbox-official-plugins",
+  "path": "plugins/config-extractor",
+  "type": "host",
+  "official": true,
+  "authors": [
+    "Malbox Team"
+  ],
+  "license": "MIT",
+  "categories": [
+    "analysis",
+    "config"
+  ],
+  "keywords": [
+    "maco",
+    "mwcp",
+    "cape"
+  ]
+}

@@ -1,0 +1,21 @@
+# Deletes the hosted archives of a release pull request that was closed
+# without being merged.
+name: Clean up release
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    if: github.event.pull_request.merged == false && startsWith(github.head_ref, 'release/')
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HEAD_REF: ${{ github.head_ref }}
+    steps:
+      - name: Delete the release
+        run: gh release delete "${HEAD_REF#release/}" -R "$GITHUB_REPOSITORY" --cleanup-tag --yes

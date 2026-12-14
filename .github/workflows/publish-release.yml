@@ -1,0 +1,100 @@
+# Publishes a plugin release built by the shared malbox release workflow:
+# verifies the build attestation of every archive, copies the archives to a
+# release of this repository, adds the release file, and opens a pull
+# request. A release asking for the same capabilities as the one before it
+# merges on its own once checks pass; a first release, or one asking for
+# other capabilities, waits for a review.
+name: Publish release
+
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: Plugin repository (owner/repo) that published the release.
+        required: true
+      tag:
+        description: Release tag in that repository.
+        required: true
+      plugin:
+        description: Plugin name.
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: publish-${{ inputs.plugin }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ secrets.REGISTRY_BOT_TOKEN || github.token }}
+      REPOSITORY: ${{ inputs.repository }}
+      TAG: ${{ inputs.tag }}
+      PLUGIN: ${{ inputs.plugin }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.REGISTRY_BOT_TOKEN || github.token }}
+
+      - uses: MalboxSandbox/malbox/.github/actions/setup-malbox@dev
+
+      - name: Check the plugin is listed for this repository
+        run: |
+          listed=$(jq -r .repository "plugins/$PLUGIN/plugin.json")
+          if [ "$listed" != "$REPOSITORY" ]; then
+            echo "::error::plugins/$PLUGIN/plugin.json lists repository '$listed', not '$REPOSITORY'"
+            exit 1
+          fi
+
+      - name: Download the release
+        run: |
+          gh release download "$TAG" -R "$REPOSITORY" -D incoming -p "$PLUGIN-*"
+          draft=$(ls incoming/"$PLUGIN"-*.release.json)
+          {
+            echo "VERSION=$(jq -r .version "$draft")"
+            echo "COMMIT=$(jq -r .commit "$draft")"
+          } >> "$GITHUB_ENV"
+
+      - name: Verify the build attestations
+        run: |
+          for f in incoming/*.tar.gz; do
+            gh attestation verify "$f" -R "$REPOSITORY" \
+              --signer-workflow MalboxSandbox/malbox/.github/workflows/plugin-release.yml \
+              --source-digest "$COMMIT"
+          done
+
+      - name: Host the archives
+        run: |
+          gh release create "$PLUGIN-$VERSION" incoming/*.tar.gz \
+            --title "$PLUGIN $VERSION" --notes "Built from $REPOSITORY@$COMMIT"
+
+      - name: Add the release file
+        run: |
+          malbox daemon plugin registry add-release . \
+            --draft "incoming/$PLUGIN-$VERSION.release.json" \
+            --url-base "https://github.com/$GITHUB_REPOSITORY/releases/download/$PLUGIN-$VERSION" \
+            --provenance malbox-release-workflow | tee added.txt
+
+      - name: Commit and check the release file
+        run: |
+          git config user.name "malbox-registry-bot"
+          git config user.email "malbox-registry-bot@users.noreply.github.com"
+          git switch -c "release/$PLUGIN-$VERSION"
+          git add "plugins/$PLUGIN/releases/$VERSION.json"
+          git commit -m "release: $PLUGIN $VERSION"
+          malbox daemon plugin registry check . --base origin/main --download
+
+      - name: Open the pull request
+        run: |
+          branch="release/$PLUGIN-$VERSION"
+          git push origin "$branch"
+          gh pr create --fill --head "$branch"
+          if grep -qx 'sensitive_change=false' added.txt; then
+            gh pr merge "$branch" --auto --squash
+          else
+            gh pr edit "$branch" --add-label needs-review
+          fi

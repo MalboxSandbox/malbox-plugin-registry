@@ -1,0 +1,21 @@
+{
+  "schema_version": 3,
+  "name": "exec-checker",
+  "description": "Verifies that the submitted sample is executing on the guest OS",
+  "repository": "MalboxSandbox/malbox-official-plugins",
+  "path": "plugins/exec-checker",
+  "type": "guest",
+  "official": true,
+  "authors": [
+    "Malbox Team"
+  ],
+  "license": "MIT",
+  "categories": [
+    "analysis",
+    "static"
+  ],
+  "keywords": [
+    "pe",
+    "imports"
+  ]
+}
