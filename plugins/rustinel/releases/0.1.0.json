@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "api": "3.3",
+  "commit": "50d5ff3b7d912468ce3872da7c63f2334a6d30ce",
+  "runtime": "native",
+  "provenance": "malbox-release-workflow",
+  "yanked": null,
+  "capabilities": null,
+  "assets": [
+    {
+      "target": "windows-x64",
+      "url": "https://github.com/MalboxSandbox/malbox-plugin-registry/releases/download/rustinel-0.1.0/rustinel-0.1.0-windows-x64.tar.gz",
+      "sha256": "6554ac8af72ded6bb2245299ef6dc70b4856bf3a8e7881ec452ea2edf8364345",
+      "size": 17799258
+    }
+  ]
+}
