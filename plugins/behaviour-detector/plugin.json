@@ -1,0 +1,24 @@
+{
+  "schema_version": 3,
+  "name": "behaviour-detector",
+  "description": "Normalises detonation collector output and evaluates Sigma and sequence rules",
+  "repository": "MalboxSandbox/malbox-official-plugins",
+  "path": "plugins/behaviour-detector",
+  "type": "host",
+  "official": true,
+  "authors": [
+    "Malbox Team"
+  ],
+  "license": "MIT",
+  "categories": [
+    "analysis",
+    "dynamic",
+    "detection"
+  ],
+  "keywords": [
+    "sigma",
+    "att&ck",
+    "behaviour",
+    "detection"
+  ]
+}
