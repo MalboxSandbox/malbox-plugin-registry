@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "api": "3.3",
+  "commit": "50d5ff3b7d912468ce3872da7c63f2334a6d30ce",
+  "runtime": "native",
+  "provenance": "malbox-release-workflow",
+  "yanked": null,
+  "capabilities": null,
+  "assets": [
+    {
+      "target": "windows-x64",
+      "url": "https://github.com/MalboxSandbox/malbox-plugin-registry/releases/download/cape-monitor-0.1.0/cape-monitor-0.1.0-windows-x64.tar.gz",
+      "sha256": "783a47e90aeb94420410059a781354b153e5310ebf17051cc4af81ee8acba943",
+      "size": 10701860
+    }
+  ]
+}
