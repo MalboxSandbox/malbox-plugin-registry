@@ -1,0 +1,24 @@
+{
+  "schema_version": 3,
+  "name": "hollows-hunter",
+  "description": "Scans the sample's process tree with HollowsHunter during the detonation and pushes unpacked and injected payloads",
+  "repository": "MalboxSandbox/malbox-official-plugins",
+  "path": "plugins/hollows-hunter",
+  "type": "guest",
+  "official": true,
+  "authors": [
+    "Malbox Team"
+  ],
+  "license": "MIT",
+  "categories": [
+    "analysis",
+    "dynamic",
+    "unpacking"
+  ],
+  "keywords": [
+    "hollows_hunter",
+    "pe-sieve",
+    "injection",
+    "unpacking"
+  ]
+}
