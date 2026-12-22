@@ -1,0 +1,30 @@
+{
+  "schema_version": 3,
+  "name": "cape-monitor",
+  "description": "CAPEv2 analyzer and capemon attached to the sample: API calls, unpacked payloads, dropped files",
+  "repository": "MalboxSandbox/malbox-official-plugins",
+  "path": "plugins/cape-monitor",
+  "type": "guest",
+  "official": true,
+  "authors": [
+    "Malbox Team"
+  ],
+  "license": "MIT",
+  "categories": [
+    "analysis",
+    "dynamic",
+    "unpacking"
+  ],
+  "keywords": [
+    "cape",
+    "capemon",
+    "api-monitoring",
+    "windows"
+  ],
+  "requires": [
+    {
+      "name": "behaviour-detector",
+      "version": ">=0.1.0"
+    }
+  ]
+}
