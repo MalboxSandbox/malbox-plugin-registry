@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "api": "3.3",
+  "commit": "50d5ff3b7d912468ce3872da7c63f2334a6d30ce",
+  "runtime": "native",
+  "provenance": "malbox-release-workflow",
+  "yanked": null,
+  "capabilities": null,
+  "assets": [
+    {
+      "target": "linux-x64",
+      "url": "https://github.com/MalboxSandbox/malbox-plugin-registry/releases/download/behaviour-detector-0.1.0/behaviour-detector-0.1.0-linux-x64.tar.gz",
+      "sha256": "8e1aca26e3d8c8c0db0b5dea0b80c995ac4943eae27e26c6b01909e2c42f4b03",
+      "size": 4364470
+    }
+  ]
+}
