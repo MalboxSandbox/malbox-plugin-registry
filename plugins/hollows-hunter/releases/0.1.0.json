@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "api": "3.3",
+  "commit": "50d5ff3b7d912468ce3872da7c63f2334a6d30ce",
+  "runtime": "native",
+  "provenance": "malbox-release-workflow",
+  "yanked": null,
+  "capabilities": null,
+  "assets": [
+    {
+      "target": "windows-x64",
+      "url": "https://github.com/MalboxSandbox/malbox-plugin-registry/releases/download/hollows-hunter-0.1.0/hollows-hunter-0.1.0-windows-x64.tar.gz",
+      "sha256": "2d8f03f79df585c5e329d5f4807cc359750e408dd77a28c463a9694c419c93e0",
+      "size": 6754553
+    }
+  ]
+}
