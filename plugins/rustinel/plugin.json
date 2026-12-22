@@ -1,0 +1,29 @@
+{
+  "schema_version": 3,
+  "name": "rustinel",
+  "description": "Records the detonation's ETW telemetry with Rustinel's capture mode and pushes it as a bundle for behaviour-detector",
+  "repository": "MalboxSandbox/malbox-official-plugins",
+  "path": "plugins/rustinel",
+  "type": "guest",
+  "official": true,
+  "authors": [
+    "Malbox Team"
+  ],
+  "license": "MIT",
+  "categories": [
+    "analysis",
+    "dynamic"
+  ],
+  "keywords": [
+    "etw",
+    "rustinel",
+    "telemetry",
+    "windows"
+  ],
+  "requires": [
+    {
+      "name": "behaviour-detector",
+      "version": ">=0.1.0"
+    }
+  ]
+}
