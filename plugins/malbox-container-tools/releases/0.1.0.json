@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "api": "3.5",
+  "commit": "56ec45d9cfc49dfdfe4b2165424fc944779d6b11",
+  "runtime": "native",
+  "provenance": "malbox-release-workflow",
+  "yanked": null,
+  "capabilities": null,
+  "assets": [
+    {
+      "target": "linux-x64",
+      "url": "https://github.com/MalboxSandbox/malbox-plugin-registry/releases/download/malbox-container-tools-0.1.0/malbox-container-tools-0.1.0-linux-x64.tar.gz",
+      "sha256": "2b520de8a1de9dbd6dab6f73afba3e0d14dfc76063e8a8f52408b9a7b86197b0",
+      "size": 7798949
+    }
+  ]
+}
